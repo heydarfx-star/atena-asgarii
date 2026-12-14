@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ماجراجویی گرامر زبان یازدهم | گربه طناب‌انداز (نسخه کامل ۸۰ سؤالی)</title>
+
+  <!-- Google Fonts: Vazirmatn & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       BASE & CARTOON WORLD THEME
+       ===================================================================== */
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 45%, #bae6fd 78%, #e0f2fe 100%);
+      transition: background 0.45s ease;
+    }
+
+    body.state-correct {
+      background: linear-gradient(180deg, #16a34a 0%, #22c55e 50%, #4ade80 100%) !important;
+    }
+
+    body.state-wrong {
+      background: linear-gradient(180deg, #dc2626 0%, #ef4444 50%, #f87171 100%) !important;
+    }
+
+    #screen-flash-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      opacity: 0;
+      transition: opacity 0.35s ease, background-color 0.35s ease;
+    }
+    #screen-flash-overlay.flash-correct {
+      background-color: rgba(34, 197, 94, 0.30);
+      box-shadow: inset 0 0 110px rgba(21, 128, 61, 0.65);
+      opacity: 1;
+    }
+    #screen-flash-overlay.flash-wrong {
+      background-color: rgba(239, 68, 68, 0.35);
+      box-shadow: inset 0 0 110px rgba(153, 27, 27, 0.72);
+      opacity: 1;
+    }
+
+    .en-text {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    .en-block {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* =====================================================================
+       CARTOON CLOUDS & GREEN HILLS
+       ===================================================================== */
+    .sky-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 9999px;
+      filter: drop-shadow(0 6px 0 rgba(14, 165, 233, 0.12));
+    }
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .cloud-1 { width: 120px; height: 40px; top: 8%; left: -140px; animation: driftCloud 34s linear infinite; }
+    .cloud-1::before { width: 52px; height: 52px; top: -24px; left: 18px; }
+    .cloud-1::after { width: 42px; height: 42px; top: -16px; left: 56px; }
+
+    .cloud-2 { width: 150px; height: 48px; top: 18%; left: -180px; animation: driftCloud 46s linear infinite; animation-delay: -16s; opacity: 0.78; }
+    .cloud-2::before { width: 64px; height: 64px; top: -30px; left: 26px; }
+    .cloud-2::after { width: 50px; height: 50px; top: -20px; left: 76px; }
+
+    .cloud-3 { width: 100px; height: 34px; top: 28%; left: -120px; animation: driftCloud 28s linear infinite; animation-delay: -8s; opacity: 0.7; }
+    .cloud-3::before { width: 44px; height: 44px; top: -20px; left: 15px; }
+    .cloud-3::after { width: 34px; height: 34px; top: -14px; left: 48px; }
+
+    @keyframes driftCloud {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 280px)); }
+    }
+
+    .hills-container {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 145px;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* =====================================================================
+       3D CARTOON CARDS, BUTTONS & CHIPS
+       ===================================================================== */
+    .cartoon-card {
+      background: #ffffff;
+      border: 4px solid #1e293b;
+      border-radius: 24px;
+      box-shadow: 0 8px 0 #1e293b, 0 14px 24px rgba(15, 23, 42, 0.16);
+    }
+
+    .cartoon-btn {
+      border: 3px solid #1e293b;
+      border-radius: 15px;
+      box-shadow: 0 5px 0 #1e293b;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      font-weight: 800;
+    }
+    .cartoon-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #1e293b;
+    }
+    .cartoon-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #1e293b;
+    }
+    .cartoon-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: 0 3px 0 #64748b;
+      border-color: #64748b;
+    }
+
+    .draggable-chip {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      border: 3px solid #1e293b;
+      box-shadow: 0 4px 0 #1e293b;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+    .draggable-chip:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #1e293b;
+    }
+    .draggable-chip.selected-chip {
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 0 0 4px #facc15, 0 6px 0 #1e293b;
+    }
+    .draggable-chip.dragging {
+      opacity: 0.45;
+      transform: scale(0.95);
+    }
+
+    .drop-zone {
+      transition: all 0.2s ease;
+    }
+    .drop-zone.drag-over {
+      background-color: #fef08a !important;
+      border-color: #ea580c !important;
+      transform: scale(1.05);
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.5);
+    }
+
+    /* =====================================================================
+       CAT ANIMATIONS
+       ===================================================================== */
+    .cat-svg {
+      overflow: visible;
+      filter: drop-shadow(0 6px 0 rgba(30, 41, 59, 0.18));
+    }
+    .cat-tail {
+      transform-origin: 42px 112px;
+      animation: tailWag 2.2s ease-in-out infinite;
+    }
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(14deg); }
+    }
+    .cat-state-idle .cat-eyes-idle {
+      transform-origin: 80px 58px;
+      animation: catBlink 4.2s infinite;
+    }
+    @keyframes catBlink {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.1); }
+    }
+    .cat-state-throwing .cat-arm-throw {
+      transform-origin: 106px 90px;
+      animation: throwArm 0.35s ease-out forwards;
+    }
+    @keyframes throwArm {
+      0% { transform: rotate(15deg); }
+      45% { transform: rotate(-42deg); }
+      100% { transform: rotate(-18deg); }
+    }
+    .cat-state-happy {
+      animation: catJump 0.52s ease-in-out infinite;
+    }
+    @keyframes catJump {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-14px) scale(1.04); }
+    }
+    .cat-state-sad .cat-ears {
+      transform-origin: 80px 35px;
+      transform: translateY(5px) scaleY(0.85);
+      transition: transform 0.3s ease;
+    }
+    .cat-state-sad {
+      animation: catSadShake 0.45s ease-in-out;
+    }
+    @keyframes catSadShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px) rotate(-3deg); }
+      75% { transform: translateX(6px) rotate(3deg); }
+    }
+
+    .cat-eyes-happy, .cat-eyes-sad, .cat-mouth-happy, .cat-mouth-sad { display: none; }
+    .cat-state-happy .cat-eyes-idle, .cat-state-happy .cat-mouth-idle { display: none; }
+    .cat-state-happy .cat-eyes-happy, .cat-state-happy .cat-mouth-happy { display: block; }
+    .cat-state-sad .cat-eyes-idle, .cat-state-sad .cat-mouth-idle { display: none; }
+    .cat-state-sad .cat-eyes-sad, .cat-state-sad .cat-mouth-sad { display: block; }
+
+    /* =====================================================================
+       SCREEN SHAKE, POP & CONFETTI
+       ===================================================================== */
+    @keyframes screenShake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-9px) rotate(-0.5deg); }
+      30% { transform: translateX(9px) rotate(0.5deg); }
+      45% { transform: translateX(-7px); }
+      60% { transform: translateX(7px); }
+      75% { transform: translateX(-4px); }
+    }
+    .shake-now { animation: screenShake 0.48s cubic-bezier(.36,.07,.19,.97) both; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.88); opacity: 0; }
+      70% { transform: scale(1.03); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.28s ease-out forwards; }
+
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 45;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0.2; }
+    }
+
+    #rope-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 40;
+      overflow: visible;
+    }
+  </style>
+</head>
+<body class="flex flex-col">
+
+  <!-- Sky & Hills -->
+  <div class="sky-decor" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+  <div class="hills-container" aria-hidden="true">
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none" class="w-full h-full">
+      <path d="M0,130 Q360,30 720,120 T1440,95 L1440,200 L0,200 Z" fill="#4ade80" stroke="#15803d" stroke-width="5" />
+      <path d="M0,155 Q420,85 880,150 T1440,130 L1440,200 L0,200 Z" fill="#22c55e" stroke="#166534" stroke-width="5" />
+    </svg>
+  </div>
+
+  <!-- Full-Screen Flash Overlay -->
+  <div id="screen-flash-overlay" aria-hidden="true"></div>
+
+  <!-- Full-Screen Rope SVG Layer -->
+  <svg id="rope-overlay" aria-hidden="true"></svg>
+
+  <!-- Centered Result Modal (No Scrolling Needed!) -->
+  <div id="result-modal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-4 transition-all duration-300">
+    <div id="result-modal-card" class="cartoon-card w-full max-w-md p-6 text-center animate-pop bg-white">
+      <div id="modal-badge" class="inline-block px-4 py-1.5 rounded-full border-2 border-slate-800 text-sm font-black mb-3"></div>
+      <h3 id="modal-title" class="text-xl sm:text-2xl font-black mb-3"></h3>
+      <p id="modal-explanation" class="text-sm sm:text-base font-bold text-slate-700 bg-slate-50 border-2 border-slate-800 rounded-2xl p-4 mb-6 leading-relaxed"></p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="modal-retry-btn" onclick="retryCurrentQuestion()" class="hidden cartoon-btn bg-amber-400 hover:bg-amber-300 text-slate-900 py-3 px-6 text-base flex items-center gap-2">
+          <span>🔄</span>
+          <span>تلاش دوباره</span>
+        </button>
+        <button id="modal-next-btn" onclick="nextCurrentQuestion()" class="cartoon-btn bg-emerald-500 hover:bg-emerald-400 text-white py-3 px-7 text-base flex items-center gap-2">
+          <span id="modal-next-label">سوال بعدی</span>
+          <span>⬅️</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app-shell" class="relative z-10 flex-1 flex flex-col">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-30 px-2 sm:px-3 pt-2.5 pb-2">
+      <div class="max-w-5xl mx-auto cartoon-card bg-white/95 backdrop-blur px-3 sm:px-4 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-11 h-11 rounded-2xl bg-amber-400 border-3 border-slate-800 flex items-center justify-center text-2xl shadow-[0_3px_0_#1e293b]">
+              🐱
+            </div>
+            <div>
+              <h1 class="text-sm sm:text-lg font-black text-slate-800 leading-tight">
+                ماجراجویی گرامر یازدهم <span class="text-orange-600">(۸۰ سؤال)</span>
+              </h1>
+              <p class="text-[11px] sm:text-xs font-bold text-sky-600 en-text">Lesson 1: Understanding People</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Global Score -->
+            <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-slate-800 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black text-slate-800 shadow-[0_3px_0_#1e293b]">
+              <span>⭐</span>
+              <span>امتیاز کل:</span>
+              <span id="global-score" class="text-orange-600 text-base">0</span>
+              <span class="text-slate-500 text-xs">/ 80</span>
+            </div>
+
+            <!-- Mute / Unmute -->
+            <button id="sound-toggle-btn" onclick="toggleSound()" class="cartoon-btn bg-sky-100 hover:bg-sky-200 text-slate-800 px-2.5 py-1.5 text-sm" title="قطع/وصل صدا">
+              <span id="sound-icon">🔊</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5-Tab Main Navigation -->
+        <nav class="grid grid-cols-2 sm:grid-cols-5 gap-2" aria-label="بخش‌های بازی">
+          <button id="nav-btn-lesson" onclick="switchSection('lesson')" class="cartoon-btn py-2 px-2 text-xs flex items-center justify-center gap-1 col-span-2 sm:col-span-1">
+            <span>📖</span>
+            <span class="truncate">درسنامه کامل</span>
+          </button>
+          <button id="nav-btn-g1a" onclick="switchSection('g1a')" class="cartoon-btn py-2 px-2 text-xs flex items-center justify-center gap-1">
+            <span>🪢</span>
+            <span class="truncate">۱-الف: کمیت‌سنج</span>
+            <span id="check-g1a" class="hidden text-emerald-600">✓</span>
+          </button>
+          <button id="nav-btn-g1b" onclick="switchSection('g1b')" class="cartoon-btn py-2 px-2 text-xs flex items-center justify-center gap-1">
+            <span>🛒</span>
+            <span class="truncate">۱-ب: واحد شمارش</span>
+            <span id="check-g1b" class="hidden text-emerald-600">✓</span>
+          </button>
+          <button id="nav-btn-g2a" onclick="switchSection('g2a')" class="cartoon-btn py-2 px-2 text-xs flex items-center justify-center gap-1">
+            <span>🎯</span>
+            <span class="truncate">۲-الف: نقش‌ها</span>
+            <span id="check-g2a" class="hidden text-emerald-600">✓</span>
+          </button>
+          <button id="nav-btn-g2b" onclick="switchSection('g2b')" class="cartoon-btn py-2 px-2 text-xs flex items-center justify-center gap-1">
+            <span>✍️</span>
+            <span class="truncate">۲-ب: جمله ساده</span>
+            <span id="check-g2b" class="hidden text-emerald-600">✓</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-2.5 sm:px-4 py-4 pb-16">
+
+      <!-- ===================================================================
+           SECTION: COMPREHENSIVE 4-TAB GRAMMAR LESSON
+           =================================================================== -->
+      <section id="section-lesson" class="space-y-5">
+        <!-- Cat Guide Banner -->
+        <div class="cartoon-card bg-amber-50 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
+          <div id="lesson-cat-slot" class="w-24 h-24 shrink-0 flex items-center justify-center"></div>
+          <div class="text-center sm:text-right flex-1">
+            <span class="inline-block bg-orange-500 text-white text-xs font-black px-3 py-1 rounded-full border-2 border-slate-800 mb-1.5">
+              سلام قهرمان! من پیشی طناب‌انداز هستم 🤠
+            </span>
+            <p class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed">
+              اینجا کل گرامر درس اول زبان یازدهم رو در ۴ بخش کوتاه و پرنکته یاد می‌گیریم و بعد می‌ریم سراغ <strong>۴ مرحله بازی (۸۰ سؤال جذاب)</strong>!
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Lesson Sub-Tabs -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <button id="ltab-1" onclick="switchLessonTab(1)" class="cartoon-btn py-2.5 px-3 text-xs sm:text-sm">۱. قابل و غیرقابل شمارش</button>
+          <button id="ltab-2" onclick="switchLessonTab(2)" class="cartoon-btn py-2.5 px-3 text-xs sm:text-sm">۲. واحدهای شمارش و اعداد</button>
+          <button id="ltab-3" onclick="switchLessonTab(3)" class="cartoon-btn py-2.5 px-3 text-xs sm:text-sm">۳. فاعل، فعل و مفعول</button>
+          <button id="ltab-4" onclick="switchLessonTab(4)" class="cartoon-btn py-2.5 px-3 text-xs sm:text-sm">۴. جمله کامل یا ناقص؟</button>
+        </div>
+
+        <!-- LESSON SUB-TAB 1 -->
+        <div id="lcontent-1" class="space-y-5 animate-pop">
+          <div class="cartoon-card p-5 sm:p-6">
+            <h2 class="text-lg sm:text-xl font-black text-slate-800 mb-4">🍎 اسم‌های قابل شمارش (Countable) و غیرقابل شمارش (Uncountable)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+              <div class="bg-sky-50 border-3 border-slate-800 rounded-2xl p-4">
+                <span class="inline-block bg-sky-500 text-white text-xs font-black px-3 py-1 rounded-full border-2 border-slate-800 mb-2">قابل شمارش (Countable)</span>
+                <p class="text-sm font-semibold text-slate-700 leading-relaxed mb-3">
+                  چیزهایی که می‌توانیم آن‌ها را یکی‌یکی بشماریم. شکل مفرد با <span class="en-text font-extrabold text-sky-700">a / an</span> و شکل جمع با <span class="en-text font-extrabold text-sky-700">-s / -es</span> یا بی‌قاعده ساخته می‌شود.
+                </p>
+                <div class="bg-white border-2 border-slate-800 rounded-xl p-3 en-block text-xs sm:text-sm font-bold text-slate-700 space-y-1">
+                  <div>• باقاعده: <span class="text-sky-600">a car → cars</span> | <span class="text-sky-600">a box → boxes</span></div>
+                  <div>• بی‌قاعده کتاب: <span class="text-orange-600">man → men</span> | <span class="text-orange-600">child → children</span></div>
+                  <div>• تبدیل f به ves: <span class="text-orange-600">loaf → loaves</span></div>
+                </div>
+              </div>
+
+              <div class="bg-amber-50 border-3 border-slate-800 rounded-2xl p-4">
+                <span class="inline-block bg-amber-500 text-white text-xs font-black px-3 py-1 rounded-full border-2 border-slate-800 mb-2">غیرقابل شمارش (Uncountable)</span>
+                <p class="text-sm font-semibold text-slate-700 leading-relaxed mb-3">
+                  مایعات، مواد خوراکی دانه‌ای/پودری و مفاهیم انتزاعی که <strong>جمع بسته نمی‌شوند</strong> و هرگز <span class="en-text font-extrabold text-amber-700">a / an</span> یا <span class="en-text font-extrabold text-amber-700">-s</span> نمی‌گیرند.
+                </p>
+                <div class="bg-white border-2 border-slate-800 rounded-xl p-3 en-block text-xs font-bold text-slate-700 flex flex-wrap gap-1.5">
+                  <span class="bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">information</span>
+                  <span class="bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">knowledge</span>
+                  <span class="bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">traffic</span>
+                  <span class="bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">money</span>
+                  <span class="bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">bread</span>
+                  <span class="bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">rice</span>
+                  <span class="bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">sugar</span>
+                  <span class="bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">milk</span>
+                  <span class="bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">water</span>
+                  <span class="bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">meat</span>
+                  <span class="bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">soup</span>
+                  <span class="bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">advice</span>
+                  <span class="bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">homework</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quantifiers Table -->
+            <h3 class="text-base font-black text-slate-800 mb-3">⚖️ جدول جامع کمیت‌سنج‌ها (Quantifiers)</h3>
+            <div class="overflow-x-auto rounded-2xl border-3 border-slate-800 mb-5">
+              <table class="w-full text-xs sm:text-sm text-right">
+                <thead class="bg-amber-300 text-slate-900 font-black border-b-3 border-slate-800">
+                  <tr>
+                    <th class="py-3 px-3">کاربرد</th>
+                    <th class="py-3 px-3">کمیت‌سنج‌ها</th>
+                    <th class="py-3 px-3">سؤال‌پرسیدن</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y-2 divide-slate-200 font-bold">
+                  <tr class="bg-sky-50/70">
+                    <td class="py-3 px-3 text-sky-900">قابل شمارش جمع</td>
+                    <td class="py-3 px-3"><span class="en-text">many, a few, few, two, three...</span></td>
+                    <td class="py-3 px-3"><span class="en-text bg-sky-200 px-2 py-0.5 rounded-lg">How many + اسم جمع?</span></td>
+                  </tr>
+                  <tr class="bg-amber-50/70">
+                    <td class="py-3 px-3 text-amber-900">غیرقابل شمارش</td>
+                    <td class="py-3 px-3"><span class="en-text">much, a little, little</span></td>
+                    <td class="py-3 px-3"><span class="en-text bg-amber-200 px-2 py-0.5 rounded-lg">How much + غیرقابل شمارش?</span></td>
+                  </tr>
+                  <tr class="bg-emerald-50/70">
+                    <td class="py-3 px-3 text-emerald-900">مشترک برای هر دو</td>
+                    <td class="py-3 px-3"><span class="en-text">some, a lot of, lots of</span></td>
+                    <td class="py-3 px-3 text-slate-600">برای قیمت هم: <span class="en-text font-extrabold text-emerald-800">How much is it?</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Golden Tip -->
+            <div class="bg-yellow-50 border-3 border-amber-500 rounded-2xl p-4 space-y-2 text-sm font-bold text-slate-800">
+              <div class="text-amber-700 font-black">🌟 نکته طلایی تفاوت a few / few و a little / little:</div>
+              <p>• <span class="en-text text-emerald-700">a few</span> (تعداد کمی ولی کافی) در مقابل <span class="en-text text-rose-700">few</span> (خیلی کم و ناکافی — مثل زبان‌های در حال انقراض: <span class="en-text">very few speakers</span>).</p>
+              <p>• <span class="en-text text-emerald-700">a little</span> (مقدار کمی ولی کافی) در مقابل <span class="en-text text-rose-700">little</span> (خیلی کم و ناکافی — مثل <span class="en-text">very little soup</span>).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- LESSON SUB-TAB 2 -->
+        <div id="lcontent-2" class="hidden space-y-5 animate-pop">
+          <div class="cartoon-card p-5 sm:p-6">
+            <h2 class="text-lg sm:text-xl font-black text-slate-800 mb-3">🛒 واحدهای شمارش (Measure Words)</h2>
+            <p class="text-sm font-bold text-slate-600 mb-4">برای شمارش اسم‌های غیرقابل شمارش (مخصوصاً هنگام خرید) از واحدهای شمارش زیر استفاده می‌کنیم:</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+              <div class="flex items-center justify-between bg-sky-50 border-2 border-slate-800 rounded-xl p-3 font-bold">
+                <span class="en-text text-indigo-700 text-xs sm:text-sm">a bottle of / bottles of</span>
+                <span class="en-text bg-white border-2 border-slate-800 px-2 py-0.5 rounded-lg text-xs">water, milk</span>
+              </div>
+              <div class="flex items-center justify-between bg-sky-50 border-2 border-slate-800 rounded-xl p-3 font-bold">
+                <span class="en-text text-indigo-700 text-xs sm:text-sm">a cup of / cups of</span>
+                <span class="en-text bg-white border-2 border-slate-800 px-2 py-0.5 rounded-lg text-xs">tea, coffee</span>
+              </div>
+              <div class="flex items-center justify-between bg-sky-50 border-2 border-slate-800 rounded-xl p-3 font-bold">
+                <span class="en-text text-indigo-700 text-xs sm:text-sm">a glass of / glasses of</span>
+                <span class="en-text bg-white border-2 border-slate-800 px-2 py-0.5 rounded-lg text-xs">water, juice</span>
+              </div>
+              <div class="flex items-center justify-between bg-sky-50 border-2 border-slate-800 rounded-xl p-3 font-bold">
+                <span class="en-text text-indigo-700 text-xs sm:text-sm">a bag of / bags of</span>
+                <span class="en-text bg-white border-2 border-slate-800 px-2 py-0.5 rounded-lg text-xs">rice, sugar</span>
+              </div>
+              <div class="flex items-center justify-between bg-sky-50 border-2 border-slate-800 rounded-xl p-3 font-bold">
+                <span class="en-text text-indigo-700 text-xs sm:text-sm">a piece of / pieces of</span>
+                <span class="en-text bg-white border-2 border-slate-800 px-2 py-0.5 rounded-lg text-xs">cake, paper, advice</span>
+              </div>
+              <div class="flex items-center justify-between bg-sky-50 border-2 border-slate-800 rounded-xl p-3 font-bold">
+                <span class="en-text text-indigo-700 text-xs sm:text-sm">a slice of / slices of</span>
+                <span class="en-text bg-white border-2 border-slate-800 px-2 py-0.5 rounded-lg text-xs">watermelon, banana, pizza</span>
+              </div>
+              <div class="flex items-center justify-between bg-sky-50 border-2 border-slate-800 rounded-xl p-3 font-bold">
+                <span class="en-text text-indigo-700 text-xs sm:text-sm">a kilo of / kilos of</span>
+                <span class="en-text bg-white border-2 border-slate-800 px-2 py-0.5 rounded-lg text-xs">meat, rice, apples</span>
+              </div>
+              <div class="flex items-center justify-between bg-sky-50 border-2 border-slate-800 rounded-xl p-3 font-bold">
+                <span class="en-text text-indigo-700 text-xs sm:text-sm">a loaf of / loaves of</span>
+                <span class="en-text bg-white border-2 border-slate-800 px-2 py-0.5 rounded-lg text-xs">bread</span>
+              </div>
+            </div>
+
+            <div class="bg-rose-50 border-3 border-rose-500 rounded-2xl p-4 mb-5 text-sm font-bold text-rose-950">
+              ⚠️ <strong>هشدار مهم:</strong> در حالت جمع، خود <u>واحد شمارش</u> جمع بسته می‌شود (<span class="en-text text-emerald-700">two loaves of bread</span>) اما اسم غیرقابل شمارش هرگز <span class="en-text">-s</span> نمی‌گیرد! (❌ <span class="en-text line-through">two breads</span>)
+            </div>
+
+            <h3 class="text-base sm:text-lg font-black text-slate-800 mb-3">🔢 اعداد (Numbers) و ترکیب عدد + صفت + اسم</h3>
+            <div class="bg-indigo-50 border-3 border-slate-800 rounded-2xl p-4 space-y-2.5 text-sm font-bold text-slate-700">
+              <p>• برای یک عدد: قبل از صدای بی‌صدا از <span class="en-text text-indigo-700">a / one</span> (<span class="en-text">a small car</span>) و قبل از صدای مصوت (a, e, i, o, u) از <span class="en-text text-indigo-700">an / one</span> (<span class="en-text">an apple, an interesting movie</span>) استفاده می‌کنیم.</p>
+              <p>• <strong>نکته طلایی اعداد بزرگ:</strong> کلمات <span class="en-text text-orange-700">hundred, thousand, million, billion</span> بعد از عدد دقیق هرگز <span class="en-text">-s</span> نمی‌گیرند! مثلاً: <span class="en-text text-emerald-700">two hundred languages</span>، <span class="en-text text-emerald-700">three thousand birds</span>، <span class="en-text text-emerald-700">ten billion Canadian dollars</span>.</p>
+              <p>• ترتیب کلمات: <strong>عدد + صفت + اسم</strong> ← <span class="en-text text-indigo-700">ninety-nine beautiful trees</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- LESSON SUB-TAB 3 -->
+        <div id="lcontent-3" class="hidden space-y-5 animate-pop">
+          <div class="cartoon-card p-5 sm:p-6">
+            <h2 class="text-lg sm:text-xl font-black text-slate-800 mb-3">🧩 ساختار جمله ساده و نقش‌های دستوری (Simple Sentences)</h2>
+            <p class="text-sm sm:text-base font-bold text-slate-700 bg-sky-50 border-2 border-slate-800 rounded-2xl p-4 mb-5 leading-relaxed">
+              هر جمله ساده انگلیسی حداقل یک <strong>فاعل (Subject)</strong> و یک <strong>فعل (Verb)</strong> دارد؛ با <strong>حرف بزرگ (Capital Letter)</strong> شروع می‌شود و با <strong>نقطه (<span class="en-text">.</span>)</strong> پایان می‌یابد.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+              <div class="bg-blue-50 border-3 border-slate-800 rounded-2xl p-4">
+                <span class="inline-block bg-blue-500 text-white text-xs font-black px-3 py-1 rounded-full border-2 border-slate-800 mb-2">فاعل (Subject)</span>
+                <p class="text-sm font-semibold text-slate-700 leading-relaxed">کسی یا چیزی که جمله درباره اوست. با پرسش <strong>«چه کسی / چه چیزی؟»</strong> پیدا می‌شود. می‌تواند اسم یا ضمیر (<span class="en-text font-extrabold text-blue-700">I, we, he, she, it, you, they</span>) باشد.</p>
+              </div>
+              <div class="bg-emerald-50 border-3 border-slate-800 rounded-2xl p-4">
+                <span class="inline-block bg-emerald-500 text-white text-xs font-black px-3 py-1 rounded-full border-2 border-slate-800 mb-2">فعل (Verb)</span>
+                <p class="text-sm font-semibold text-slate-700 leading-relaxed">کار یا حالتی که به فاعل نسبت داده می‌شود؛ شامل فعل ساده (<span class="en-text">died</span>)، کمکی+اصلی (<span class="en-text">is sleeping, will fall down</span>)، منفی (<span class="en-text">does not sing</span>) و ربطی (<span class="en-text">is hard-working</span>).</p>
+              </div>
+              <div class="bg-orange-50 border-3 border-slate-800 rounded-2xl p-4">
+                <span class="inline-block bg-orange-500 text-white text-xs font-black px-3 py-1 rounded-full border-2 border-slate-800 mb-2">مفعول (Object)</span>
+                <p class="text-sm font-semibold text-slate-700 leading-relaxed">اسم یا گروه اسمی که کار فعل روی آن انجام می‌شود و پاسخ پرسش <strong>«چه چیزی را / چه کسی را؟»</strong> بعد از فعل است. برخی جملات مفعول ندارند (<span class="en-text">Mahan is sleeping.</span>).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LESSON SUB-TAB 4 -->
+        <div id="lcontent-4" class="hidden space-y-5 animate-pop">
+          <div class="cartoon-card p-5 sm:p-6">
+            <h2 class="text-lg sm:text-xl font-black text-slate-800 mb-3">✅ جمله کامل (Sentence) در برابر عبارت ناقص (Fragment)</h2>
+            <p class="text-sm font-bold text-slate-600 mb-4">اگر عبارتی <strong>فاعل</strong> نداشته باشد یا <strong>فعل کامل</strong> نداشته باشد، جمله نیست بلکه عبارت ناقص (Fragment) است:</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+              <div class="bg-emerald-50 border-3 border-emerald-600 rounded-2xl p-4">
+                <div class="font-black text-emerald-800 mb-2">✅ جمله کامل (دارای فاعل + فعل)</div>
+                <ul class="en-block text-sm font-bold text-slate-800 space-y-1.5">
+                  <li>• She laughed.</li>
+                  <li>• The lion died.</li>
+                  <li>• The tree will fall down.</li>
+                  <li>• It is very good for children.</li>
+                </ul>
+              </div>
+              <div class="bg-rose-50 border-3 border-rose-600 rounded-2xl p-4">
+                <div class="font-black text-rose-800 mb-2">❌ عبارت ناقص (بدون فاعل یا بدون فعل)</div>
+                <ul class="en-block text-sm font-bold text-slate-800 space-y-1.5">
+                  <li>• studying in the library <span class="text-xs text-rose-600">(فاعل و فعل کمکی ندارد)</span></li>
+                  <li>• the baby with her small hands <span class="text-xs text-rose-600">(فعل ندارد)</span></li>
+                  <li>• a beautiful lake in the forest <span class="text-xs text-rose-600">(فعل ندارد)</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="text-base font-black text-slate-800 mb-3">🎨 جدول رنگی تفکیک نقش‌ها:</h3>
+            <div class="space-y-2.5">
+              <div class="bg-slate-50 border-2 border-slate-800 rounded-2xl p-3 flex flex-wrap items-center justify-center gap-3" dir="ltr">
+                <span class="px-3 py-1.5 bg-blue-100 border-2 border-blue-600 rounded-xl font-black text-blue-900 en-text">The students <small class="text-[10px]">(فاعل)</small></span>
+                <span class="px-3 py-1.5 bg-emerald-100 border-2 border-emerald-600 rounded-xl font-black text-emerald-900 en-text">are drinking <small class="text-[10px]">(فعل)</small></span>
+                <span class="px-3 py-1.5 bg-orange-100 border-2 border-orange-600 rounded-xl font-black text-orange-900 en-text">milk <small class="text-[10px]">(مفعول)</small></span>
+                <span class="text-2xl font-black">.</span>
+              </div>
+              <div class="bg-slate-50 border-2 border-slate-800 rounded-2xl p-3 flex flex-wrap items-center justify-center gap-3" dir="ltr">
+                <span class="px-3 py-1.5 bg-blue-100 border-2 border-blue-600 rounded-xl font-black text-blue-900 en-text">Mahdi <small class="text-[10px]">(فاعل)</small></span>
+                <span class="px-3 py-1.5 bg-emerald-100 border-2 border-emerald-600 rounded-xl font-black text-emerald-900 en-text">visited <small class="text-[10px]">(فعل)</small></span>
+                <span class="px-3 py-1.5 bg-orange-100 border-2 border-orange-600 rounded-xl font-black text-orange-900 en-text">his doctor <small class="text-[10px]">(مفعول)</small></span>
+                <span class="text-2xl font-black">.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage Launcher Cards -->
+        <div class="cartoon-card p-5 bg-white/95">
+          <h3 class="text-base sm:text-lg font-black text-slate-800 mb-4 text-center">🎮 انتخاب مرحله بازی (۴ بخش × ۲۰ سؤال = ۸۰ سؤال)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button onclick="switchSection('g1a')" class="cartoon-btn bg-sky-500 hover:bg-sky-400 text-white p-4 text-right flex items-center justify-between">
+              <div>
+                <div class="text-xs opacity-90">مبحث ۱ — بخش الف (۲۰ سؤال)</div>
+                <div class="text-base font-black">🪢 چالش کمیت‌سنج‌ها و اعداد</div>
+              </div>
+              <span class="text-2xl">←</span>
+            </button>
+            <button onclick="switchSection('g1b')" class="cartoon-btn bg-amber-500 hover:bg-amber-400 text-white p-4 text-right flex items-center justify-between">
+              <div>
+                <div class="text-xs opacity-90">مبحث ۱ — بخش ب (۲۰ سؤال)</div>
+                <div class="text-base font-black">🛒 چالش واحدهای شمارش و خرید</div>
+              </div>
+              <span class="text-2xl">←</span>
+            </button>
+            <button onclick="switchSection('g2a')" class="cartoon-btn bg-emerald-500 hover:bg-emerald-400 text-white p-4 text-right flex items-center justify-between">
+              <div>
+                <div class="text-xs opacity-90">مبحث ۲ — بخش الف (۲۰ سؤال)</div>
+                <div class="text-base font-black">🎯 تشخیص نقش‌های دستوری در جمله</div>
+              </div>
+              <span class="text-2xl">←</span>
+            </button>
+            <button onclick="switchSection('g2b')" class="cartoon-btn bg-indigo-500 hover:bg-indigo-400 text-white p-4 text-right flex items-center justify-between">
+              <div>
+                <div class="text-xs opacity-90">مبحث ۲ — بخش ب (۲۰ سؤال)</div>
+                <div class="text-base font-black">✍️ تشخیص جمله کامل و تکمیل نقش‌ها</div>
+              </div>
+              <span class="text-2xl">←</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           UNIFIED INTERACTIVE GAME STAGE (HANDLES g1a, g1b, g2a, g2b)
+           =================================================================== -->
+      <section id="section-game" class="hidden">
+        <!-- Play Area -->
+        <div id="game-play-area" class="cartoon-card p-4 sm:p-6">
+          <!-- Top Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 id="game-title" class="text-base sm:text-xl font-black text-slate-800">عنوان بازی</h2>
+              <p id="game-subtitle" class="text-xs font-bold text-slate-500">توضیح بازی</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="game-progress-text" class="bg-sky-100 border-2 border-slate-800 text-slate-800 text-xs font-black px-3 py-1 rounded-full">سؤال ۱ از ۲۰</span>
+              <span id="game-score-badge" class="bg-emerald-100 border-2 border-slate-800 text-emerald-800 text-xs font-black px-3 py-1 rounded-full">امتیاز: 0</span>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-3.5 bg-slate-200 border-2 border-slate-800 rounded-full overflow-hidden mb-5">
+            <div id="game-progress-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 5%;"></div>
+          </div>
+
+          <!-- Stage: Cat + Interactive Question Box -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center mb-5">
+            <!-- Cat Stage -->
+            <div class="md:col-span-4 lg:col-span-3 flex flex-col items-center justify-center bg-sky-50/90 border-3 border-slate-800 rounded-2xl p-3">
+              <div id="stage-cat-speech" class="bg-white border-2 border-slate-800 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-black text-slate-800 mb-2 shadow-sm text-center min-h-[34px] flex items-center justify-center">
+                آماده‌ام طناب بندازم! 🤠
+              </div>
+              <div id="stage-cat-slot" class="w-32 h-32 flex items-center justify-center"></div>
+            </div>
+
+            <!-- Question Box -->
+            <div class="md:col-span-8 lg:col-span-9 bg-amber-50/90 border-3 border-slate-800 rounded-2xl p-5 sm:p-6 min-h-[160px] flex flex-col items-center justify-center gap-3">
+              <div id="game-prompt-badge" class="hidden bg-indigo-600 text-white text-xs font-black px-3.5 py-1 rounded-full border-2 border-slate-800"></div>
+              <div id="game-question-container" class="w-full flex flex-wrap items-center justify-center gap-y-3"></div>
+            </div>
+          </div>
+
+          <!-- Draggable Options Pool -->
+          <div class="mb-5">
+            <div id="game-options-pool" class="flex flex-wrap items-center justify-center gap-3 min-h-[56px]"></div>
+          </div>
+
+          <!-- Action Button -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button id="game-check-btn" onclick="checkCurrentAnswer()" disabled class="cartoon-btn bg-orange-500 hover:bg-orange-400 text-white py-3 px-7 text-base flex items-center gap-2">
+              <span>🪢</span>
+              <span>پرتاب طناب و بررسی!</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Section Summary Card -->
+        <div id="game-summary-area" class="hidden cartoon-card p-6 sm:p-10 text-center animate-pop">
+          <div id="summary-cat-slot" class="w-32 h-32 mx-auto mb-2 flex items-center justify-center"></div>
+          <div id="summary-stars" class="text-4xl mb-2">⭐⭐⭐</div>
+          <h2 id="summary-title" class="text-2xl sm:text-3xl font-black text-slate-800 mb-2">آفرین قهرمان!</h2>
+          <p id="summary-msg" class="text-slate-600 font-bold mb-6"></p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto mb-7">
+            <div class="bg-amber-100 border-3 border-slate-800 rounded-2xl p-4">
+              <div class="text-xs font-black text-slate-600 mb-1">امتیاز این بخش</div>
+              <div id="summary-score-val" class="text-3xl font-black text-orange-600">0 / 20</div>
+            </div>
+            <div class="bg-emerald-100 border-3 border-slate-800 rounded-2xl p-4">
+              <div class="text-xs font-black text-slate-600 mb-1">درصد موفقیت</div>
+              <div id="summary-percent-val" class="text-3xl font-black text-emerald-700">0%</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button id="summary-next-section-btn" onclick="goToNextSection()" class="cartoon-btn bg-indigo-500 hover:bg-indigo-400 text-white py-3 px-6">
+              رفتن به بخش بعدی ←
+            </button>
+            <button onclick="resetCurrentSection()" class="cartoon-btn bg-amber-300 hover:bg-amber-200 text-slate-900 py-3 px-6">
+              🔄 تکرار این بخش
+            </button>
+            <button onclick="switchSection('lesson')" class="cartoon-btn bg-slate-100 hover:bg-slate-200 text-slate-800 py-3 px-6">
+              📖 بازگشت به درسنامه
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SVG CARTOON CAT GENERATOR
+       ========================================================================= */
+    function createCatSVG(idPrefix, initialState = 'idle') {
+      return `
+        <svg id="${idPrefix}-cat-svg" viewBox="0 0 160 155" class="cat-svg w-full h-full cat-state-${initialState}">
+          <path class="cat-tail" d="M44,112 C18,112 12,86 24,72 C32,63 40,70 36,80 C32,90 36,100 46,104" fill="none" stroke="#f97316" stroke-width="11" stroke-linecap="round" />
+          <ellipse cx="80" cy="112" rx="34" ry="30" fill="#fb923c" stroke="#1e293b" stroke-width="4" />
+          <ellipse cx="80" cy="116" rx="20" ry="18" fill="#ffedd5" />
+          <ellipse cx="62" cy="139" rx="11" ry="7" fill="#fb923c" stroke="#1e293b" stroke-width="3.5" />
+          <ellipse cx="98" cy="139" rx="11" ry="7" fill="#fb923c" stroke="#1e293b" stroke-width="3.5" />
+          <path d="M53,86 Q80,98 107,86 L80,108 Z" fill="#ef4444" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round" />
+          <circle cx="80" cy="96" r="3" fill="#fef08a" />
+          <ellipse cx="52" cy="108" rx="9" ry="7" fill="#fb923c" stroke="#1e293b" stroke-width="3.5" />
+          <g class="cat-arm-throw">
+            <path d="M104,98 Q122,90 128,76" fill="none" stroke="#fb923c" stroke-width="12" stroke-linecap="round" />
+            <path d="M104,98 Q122,90 128,76" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="130" cy="74" r="10" fill="none" stroke="#d97706" stroke-width="4" />
+            <circle cx="130" cy="74" r="6" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+            <circle id="${idPrefix}-paw-anchor" cx="132" cy="72" r="4" fill="#fb923c" stroke="#1e293b" stroke-width="2.5" />
+          </g>
+          <g class="cat-ears">
+            <polygon points="48,46 42,14 70,32" fill="#fb923c" stroke="#1e293b" stroke-width="4" stroke-linejoin="round" />
+            <polygon points="50,40 48,22 64,33" fill="#fda4af" />
+            <polygon points="112,46 118,14 90,32" fill="#fb923c" stroke="#1e293b" stroke-width="4" stroke-linejoin="round" />
+            <polygon points="110,40 112,22 96,33" fill="#fda4af" />
+          </g>
+          <ellipse cx="80" cy="58" rx="37" ry="31" fill="#fb923c" stroke="#1e293b" stroke-width="4" />
+          <path d="M74,30 L74,38 M80,28 L80,39 M86,30 L86,38" stroke="#c2410c" stroke-width="3.5" stroke-linecap="round" />
+          <ellipse cx="56" cy="67" rx="6" ry="4" fill="#fda4af" opacity="0.7" />
+          <ellipse cx="104" cy="67" rx="6" ry="4" fill="#fda4af" opacity="0.7" />
+          <g stroke="#1e293b" stroke-width="2.5" stroke-linecap="round">
+            <line x1="32" y1="58" x2="48" y2="61" /><line x1="30" y1="67" x2="47" y2="67" />
+            <line x1="128" y1="58" x2="112" y2="61" /><line x1="130" y1="67" x2="113" y2="67" />
+          </g>
+          <polygon points="76,63 84,63 80,68" fill="#f43f5e" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
+          <g class="cat-eyes-idle">
+            <circle cx="65" cy="56" r="6.5" fill="#1e293b" /><circle cx="67" cy="53.5" r="2.3" fill="#ffffff" />
+            <circle cx="95" cy="56" r="6.5" fill="#1e293b" /><circle cx="97" cy="53.5" r="2.3" fill="#ffffff" />
+          </g>
+          <g class="cat-eyes-happy" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round">
+            <path d="M58,58 Q65,48 72,58" /><path d="M88,58 Q95,48 102,58" />
+          </g>
+          <g class="cat-eyes-sad">
+            <circle cx="65" cy="56" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="3" /><circle cx="65" cy="57" r="2.5" fill="#1e293b" />
+            <circle cx="95" cy="56" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="3" /><circle cx="95" cy="57" r="2.5" fill="#1e293b" />
+            <path d="M56,47 L72,51 M104,47 L88,51" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+          </g>
+          <path class="cat-mouth-idle" d="M72,72 Q76,76 80,71 Q84,76 88,72" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+          <path class="cat-mouth-happy" d="M70,71 Q80,83 90,71 Z" fill="#f43f5e" stroke="#1e293b" stroke-width="3" stroke-linejoin="round" />
+          <ellipse class="cat-mouth-sad" cx="80" cy="75" rx="5" ry="4" fill="#1e293b" />
+        </svg>
+      `;
+    }
+
+    function setCatState(prefix, state, speechText) {
+      const svg = document.getElementById(`${prefix}-cat-svg`);
+      if (svg) {
+        svg.classList.remove('cat-state-idle', 'cat-state-throwing', 'cat-state-happy', 'cat-state-sad');
+        svg.classList.add(`cat-state-${state}`);
+      }
+      if (speechText) {
+        const bubble = document.getElementById(`${prefix}-cat-speech`);
+        if (bubble) bubble.textContent = speechText;
+      }
+    }
+
+    /* =========================================================================
+       2. CUTE HIGH-PITCH VOICE (TTS) + KAWAII WEB AUDIO SFX
+       ========================================================================= */
+    const praisePhrases = [
+      "آفرین!", "محشره!", "عالیه!", "بنازم!", "ایول به تو!", "بی‌نظیری!",
+      "باریکلا!", "فوق‌العاده‌ست!", "چه باهوشی!", "دمت گرم!", "هورا! عالی بود!", "احسنت قهرمان!"
+    ];
+
+    let soundEnabled = true;
+    let audioCtx = null;
+    let cachedVoices = [];
+
+    if ('speechSynthesis' in window) {
+      const loadVoices = () => { cachedVoices = window.speechSynthesis.getVoices(); };
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      if (!soundEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function speakCutePraise(phrase) {
+      if (!soundEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(phrase);
+        utter.lang = 'fa-IR';
+        utter.pitch = 1.68 + Math.random() * 0.17; // Cute high pitch (1.68 - 1.85)
+        utter.rate = 1.08;
+        utter.volume = 1;
+
+        const faVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith('fa'));
+        if (faVoice) utter.voice = faVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+
+        if (type === 'whoosh') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(660, now + 0.15);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.17);
+        } else if (type === 'kawaii') {
+          // Cute kawaii meow-chime arpeggio
+          [659.25, 880, 1046.5, 1318.5].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.065);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.06, now + i * 0.065 + 0.12);
+            gain.gain.setValueAtTime(0.11, now + i * 0.065);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.24);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.065); osc.stop(now + i * 0.065 + 0.25);
+          });
+        } else if (type === 'fail') {
+          // Funny boing/fall rope sound
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.exponentialRampToValueAtTime(105, now + 0.36);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.40);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.40);
+        } else if (type === 'pop') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.06);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.07);
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       3. ALL 80 QUESTIONS DATA (4 SECTIONS × 20 QUESTIONS)
+       ========================================================================= */
+    const sectionsConfig = {
+      g1a: {
+        title: "🪢 بازی ۱-الف: چالش کمیت‌سنج‌ها و اعداد",
+        subtitle: "کلمه مناسب را بکشید و در جای خالی بگذارید (یا لمس کنید)، سپس طناب را پرتاب کنید!",
+        type: "blank",
+        nextSection: "g1b",
+        questions: [
+          { before: "The students need to read", after: "books about history.", options: ["many", "much", "a little"], answer: "many", explanation: "چون books اسم قابل شمارش جمع است، از many استفاده می‌کنیم." },
+          { before: "Children should drink", after: "milk every day.", options: ["a lot of", "a few", "many"], answer: "a lot of", explanation: "milk غیرقابل شمارش است و با a lot of می‌آید (many و a few مخصوص قابل شمارش هستند)." },
+          { before: "We did not have", after: "visitors this week.", options: ["many", "much", "little"], answer: "many", explanation: "visitors اسم قابل شمارش جمع است، پس many درست است." },
+          { before: "How", after: "information does your teacher need?", options: ["much", "many", "a few"], answer: "much", explanation: "information غیرقابل شمارش است و با How much پرسیده می‌شود." },
+          { before: "How", after: "pencils do you have in your bag?", options: ["many", "much", "a little"], answer: "many", explanation: "pencils اسم قابل شمارش جمع است، پس How many درست است." },
+          { before: "There is", after: "bread in the kitchen for breakfast.", options: ["a little", "a few", "many"], answer: "a little", explanation: "bread غیرقابل شمارش است، پس برای مقدار کم از a little استفاده می‌کنیم." },
+          { before: "How", after: "money do you save each month?", options: ["much", "many", "a few"], answer: "much", explanation: "money در انگلیسی غیرقابل شمارش است و با How much می‌آید." },
+          { before: "There are", after: "cars in the street today.", options: ["a few", "a little", "much"], answer: "a few", explanation: "cars قابل شمارش جمع است، پس برای تعداد کم از a few استفاده می‌کنیم." },
+          { before: "An endangered language has very", after: "speakers.", options: ["few", "little", "much"], answer: "few", explanation: "speakers قابل شمارش جمع است و برای تعداد خیلی کم (ناکافی) از few استفاده می‌شود." },
+          { before: "How", after: "are those birthday candles? - 20,000 Tomans.", options: ["much", "many", "some"], answer: "much", explanation: "برای پرسیدن قیمت همیشه از How much استفاده می‌کنیم." },
+          { before: "We watched", after: "interesting movie last night.", options: ["an", "a", "many"], answer: "an", explanation: "کلمه interesting با صدای مصوت شروع می‌شود، پس قبل از آن an می‌آید." },
+          { before: "There are more than two", after: "languages in Asia.", options: ["thousand", "thousands", "a thousand"], answer: "thousand", explanation: "اعداد صدگان و هزار بعد از عدد دقیق (two) هرگز s جمع نمی‌گیرند." },
+          { before: "She has", after: "traffic on her way to work every morning.", options: ["lots of", "many", "a few"], answer: "lots of", explanation: "traffic غیرقابل شمارش است و با lots of می‌آید." },
+          { before: "How", after: "languages exist in the world today?", options: ["many", "much", "little"], answer: "many", explanation: "languages قابل شمارش جمع است، پس How many درست است." },
+          { before: "There is very", after: "chicken soup left in the pot.", options: ["little", "few", "many"], answer: "little", explanation: "chicken soup غیرقابل شمارش است و برای مقدار خیلی کم از little استفاده می‌کنیم." },
+          { before: "I need", after: "small car for driving in the city.", options: ["a", "an", "many"], answer: "a", explanation: "small با حرف بی‌صدا شروع می‌شود و car مفرد است، پس a درست است." },
+          { before: "How", after: "does this English dictionary cost?", options: ["much", "many", "few"], answer: "much", explanation: "برای پرسیدن قیمت (cost) از How much استفاده می‌شود." },
+          { before: "They planted ninety-nine beautiful", after: "in the park.", options: ["trees", "tree", "a tree"], answer: "trees", explanation: "بعد از عدد ۹۹ (بیش از یک)، اسم قابل شمارش باید جمع (trees) باشد." },
+          { before: "I bought", after: "apple and two bananas.", options: ["an", "a", "much"], answer: "an", explanation: "apple مفرد است و با صدای مصوت شروع می‌شود، پس an می‌آید." },
+          { before: "Can you give me", after: "water? I am very thirsty.", options: ["some", "many", "a few"], answer: "some", explanation: "some هم برای غیرقابل شمارش (water) و هم در درخواست‌های مودبانه به کار می‌رود." }
+        ]
+      },
+
+      g1b: {
+        title: "🛒 بازی ۱-ب: چالش واحدهای شمارش و خرید",
+        subtitle: "واحد شمارش (Measure Word) مناسب را در جای خالی قرار دهید و طناب را پرتاب کنید!",
+        type: "blank",
+        nextSection: "g2a",
+        questions: [
+          { before: "Please buy", after: "bread for breakfast.", options: ["a loaf of", "a bottle of", "a glass of"], answer: "a loaf of", explanation: "واحد شمارش نان (bread)، قرص نان یا a loaf of است." },
+          { before: "Could you please bring me", after: "water?", options: ["a glass of", "a piece of", "a loaf of"], answer: "a glass of", explanation: "برای نوشیدن آب، «یک لیوان آب» یعنی a glass of water به کار می‌رود." },
+          { before: "In a coffee shop, they may order", after: "cake.", options: ["a piece of", "a kilo of", "a bottle of"], answer: "a piece of", explanation: "برای کیک (cake)، واحد «یک تکه» یعنی a piece of استفاده می‌شود." },
+          { before: "She bought two", after: "rice from the supermarket.", options: ["bags of", "slices of", "cups of"], answer: "bags of", explanation: "برای خرید برنج، واحد «کیسه» (two bags of rice) مناسب است." },
+          { before: "My mother made", after: "tea for our guests.", options: ["a cup of", "a loaf of", "a slice of"], answer: "a cup of", explanation: "چای (tea) با واحد «فنجان» یعنی a cup of شمارش می‌شود." },
+          { before: "He ate two", after: "watermelon after lunch.", options: ["slices of", "bottles of", "loaves of"], answer: "slices of", explanation: "هندوانه (watermelon) با واحد «برش/قاچ» یعنی slices of می‌آید." },
+          { before: "We need two", after: "meat for the barbecue.", options: ["kilos of", "glasses of", "cups of"], answer: "kilos of", explanation: "گوشت (meat) با واحد «کیلو» یعنی kilos of خریداری می‌شود." },
+          { before: "They asked for two", after: "water at the shop.", options: ["bottles of", "loaves of", "slices of"], answer: "bottles of", explanation: "در فروشگاه آب را با «بطری» (two bottles of water) می‌خرند." },
+          { before: "I need", after: "paper to write down your address.", options: ["a piece of", "a cup of", "a bottle of"], answer: "a piece of", explanation: "کاغذ (paper) غیرقابل شمارش است و با «یک برگ/تکه» (a piece of) می‌آید." },
+          { before: "She drank", after: "orange juice in the morning.", options: ["a glass of", "a loaf of", "a bag of"], answer: "a glass of", explanation: "آبمیوه (juice) با واحد «لیوان» یعنی a glass of می‌آید." },
+          { before: "My father bought", after: "sugar for baking.", options: ["a bag of", "a cup of", "a slice of"], answer: "a bag of", explanation: "شکر (sugar) هنگام خرید با واحد «کیسه/بسته» یعنی a bag of می‌آید." },
+          { before: "Would you like", after: "coffee?", options: ["a cup of", "a kilo of", "a loaf of"], answer: "a cup of", explanation: "قهوه (coffee) مانند چای با واحد «فنجان» (a cup of) می‌آید." },
+          { before: "Please give me three", after: "bread from the bakery.", options: ["loaves of", "bottles of", "glasses of"], answer: "loaves of", explanation: "جمع loaf می‌شود loaves، پس برای سه قرص نان می‌گوییم three loaves of bread." },
+          { before: "She put two", after: "banana on her cereal.", options: ["slices of", "bags of", "cups of"], answer: "slices of", explanation: "برش‌های موز با واحد slices of بیان می‌شوند." },
+          { before: "We bought five", after: "rice for the whole month.", options: ["kilos of", "cups of", "pieces of"], answer: "kilos of", explanation: "برنج علاوه بر کیسه، با واحد کیلو (five kilos of rice) نیز شمارش می‌شود." },
+          { before: "He drank three", after: "tea during the meeting.", options: ["cups of", "loaves of", "bags of"], answer: "cups of", explanation: "برای سه فنجان چای از حالت جمع واحد شمارش یعنی three cups of استفاده می‌کنیم." },
+          { before: "There are four", after: "cake left on the plate.", options: ["pieces of", "bottles of", "kilos of"], answer: "pieces of", explanation: "برای چهار تکه کیک از four pieces of cake استفاده می‌شود." },
+          { before: "Take", after: "water with you when you go hiking.", options: ["a bottle of", "a slice of", "a loaf of"], answer: "a bottle of", explanation: "برای کوهنوردی، «یک بطری آب» یعنی a bottle of water مناسب است." },
+          { before: "They ordered two", after: "apple juice at the cafe.", options: ["glasses of", "bags of", "kilos of"], answer: "glasses of", explanation: "برای دو لیوان آب سیب از two glasses of apple juice استفاده می‌کنیم." },
+          { before: "Mom bought", after: "meat to cook stew tonight.", options: ["a kilo of", "a cup of", "a glass of"], answer: "a kilo of", explanation: "واحد شمارش گوشت، «یک کیلو» یعنی a kilo of meat است." }
+        ]
+      },
+
+      g2a: {
+        title: "🎯 بازی ۲-الف: تشخیص نقش کلمات در جمله",
+        subtitle: "برچسب‌های «فاعل»، «فعل» و «مفعول» را زیر بخش درست قرار دهید و طناب را پرتاب کنید!",
+        type: "roles",
+        nextSection: "g2b",
+        questions: [
+          { chunks: [{ text: "Mahan", role: "Subject" }, { text: "is sleeping", role: "Verb" }], explanation: "Mahan فاعل (جمله درباره اوست) و is sleeping فعل جمله است." },
+          { chunks: [{ text: "The bird", role: "Subject" }, { text: "does not sing", role: "Verb" }], explanation: "The bird فاعل و does not sing فعل منفی جمله است." },
+          { chunks: [{ text: "The apple", role: "Subject" }, { text: "fell down", role: "Verb" }], explanation: "The apple فاعل و fell down فعل جمله است." },
+          { chunks: [{ text: "The students", role: "Subject" }, { text: "are drinking", role: "Verb" }, { text: "milk", role: "Object" }], explanation: "The students فاعل، are drinking فعل، و milk مفعول (دریافت‌کننده عمل) است." },
+          { chunks: [{ text: "The students", role: "Subject" }, { text: "learn", role: "Verb" }, { text: "English", role: "Object" }], explanation: "The students فاعل، learn فعل، و English مفعول است." },
+          { chunks: [{ text: "Mahdi", role: "Subject" }, { text: "visited", role: "Verb" }, { text: "his doctor", role: "Object" }], explanation: "Mahdi فاعل، visited فعل، و his doctor مفعول است." },
+          { chunks: [{ text: "The lion", role: "Subject" }, { text: "died", role: "Verb" }], explanation: "The lion فاعل و died فعل جمله است (این جمله مفعول ندارد)." },
+          { chunks: [{ text: "The tree", role: "Subject" }, { text: "will fall down", role: "Verb" }], explanation: "The tree فاعل و will fall down فعل آینده جمله است." },
+          { chunks: [{ text: "She", role: "Subject" }, { text: "laughed", role: "Verb" }], explanation: "ضمیر She فاعل و laughed فعل جمله است." },
+          { chunks: [{ text: "Ali", role: "Subject" }, { text: "reads", role: "Verb" }, { text: "a storybook", role: "Object" }], explanation: "Ali فاعل، reads فعل، و a storybook مفعول است." },
+          { chunks: [{ text: "My sister", role: "Subject" }, { text: "bought", role: "Verb" }, { text: "a dictionary", role: "Object" }], explanation: "My sister فاعل، bought فعل، و a dictionary مفعول است." },
+          { chunks: [{ text: "People", role: "Subject" }, { text: "use", role: "Verb" }, { text: "language", role: "Object" }], explanation: "People فاعل، use فعل، و language مفعول است." },
+          { chunks: [{ text: "The baby", role: "Subject" }, { text: "is crying", role: "Verb" }], explanation: "The baby فاعل و is crying فعل حال استمراری است." },
+          { chunks: [{ text: "Deaf people", role: "Subject" }, { text: "use", role: "Verb" }, { text: "sign language", role: "Object" }], explanation: "Deaf people فاعل، use فعل، و sign language مفعول است." },
+          { chunks: [{ text: "The museum", role: "Subject" }, { text: "opens", role: "Verb" }], explanation: "The museum فاعل و opens فعل جمله است." },
+          { chunks: [{ text: "Mr. Saberian", role: "Subject" }, { text: "knows", role: "Verb" }, { text: "four languages", role: "Object" }], explanation: "Mr. Saberian فاعل، knows فعل، و four languages مفعول است." },
+          { chunks: [{ text: "Our teacher", role: "Subject" }, { text: "explained", role: "Verb" }, { text: "the new word", role: "Object" }], explanation: "Our teacher فاعل، explained فعل، و the new word مفعول است." },
+          { chunks: [{ text: "The train", role: "Subject" }, { text: "arrived", role: "Verb" }], explanation: "The train فاعل و arrived فعل جمله است." },
+          { chunks: [{ text: "Many researchers", role: "Subject" }, { text: "protect", role: "Verb" }, { text: "endangered languages", role: "Object" }], explanation: "Many researchers فاعل، protect فعل، و endangered languages مفعول است." },
+          { chunks: [{ text: "The boy", role: "Subject" }, { text: "wants", role: "Verb" }, { text: "a ticket", role: "Object" }], explanation: "The boy فاعل، wants فعل، و a ticket مفعول است." }
+        ]
+      },
+
+      g2b: {
+        title: "✍️ بازی ۲-ب: تشخیص جمله کامل و تکمیل نقش‌ها",
+        subtitle: "۱۰ سؤال تشخیص جمله کامل از عبارت ناقص + ۱۰ سؤال تکمیل فاعل، فعل و مفعول!",
+        type: "mixed",
+        nextSection: "lesson",
+        questions: [
+          { mode: "classify", text: "studying in the library", options: ["جمله کامل ✅", "عبارت ناقص ❌"], answer: "عبارت ناقص ❌", explanation: "این عبارت فاعل و فعل کمکی (مثل is/are) ندارد، پس جمله کامل نیست." },
+          { mode: "classify", text: "She laughed.", options: ["جمله کامل ✅", "عبارت ناقص ❌"], answer: "جمله کامل ✅", explanation: "دارای فاعل (She) و فعل (laughed) است و با حرف بزرگ و نقطه نوشته شده." },
+          { mode: "classify", text: "suitable for both boys and girls", options: ["جمله کامل ✅", "عبارت ناقص ❌"], answer: "عبارت ناقص ❌", explanation: "این عبارت نه فاعل دارد و نه فعل؛ فقط یک عبارت وصفی ناقص است." },
+          { mode: "classify", text: "The lion died.", options: ["جمله کامل ✅", "عبارت ناقص ❌"], answer: "جمله کامل ✅", explanation: "دارای فاعل (The lion) و فعل (died) است؛ پس یک جمله ساده کامل است." },
+          { mode: "classify", text: "The tree will fall down.", options: ["جمله کامل ✅", "عبارت ناقص ❌"], answer: "جمله کامل ✅", explanation: "دارای فاعل (The tree) و فعل آینده (will fall down) است." },
+          { mode: "classify", text: "the baby with her small hands", options: ["جمله کامل ✅", "عبارت ناقص ❌"], answer: "عبارت ناقص ❌", explanation: "این گروه اسمی هیچ فعلی ندارد، پس جمله کامل نیست." },
+          { mode: "classify", text: "It is very good for children.", options: ["جمله کامل ✅", "عبارت ناقص ❌"], answer: "جمله کامل ✅", explanation: "دارای فاعل (It) و فعل ربطی (is) است، پس جمله کامل است." },
+          { mode: "classify", text: "a beautiful lake in the forest", options: ["جمله کامل ✅", "عبارت ناقص ❌"], answer: "عبارت ناقص ❌", explanation: "فعل در این عبارت وجود ندارد، بنابراین عبارت ناقص است." },
+          { mode: "classify", text: "playing football in the yard", options: ["جمله کامل ✅", "عبارت ناقص ❌"], answer: "عبارت ناقص ❌", explanation: "فاعل و فعل کمکی ندارد، پس یک عبارت ناقص است." },
+          { mode: "classify", text: "The teacher is hard-working.", options: ["جمله کامل ✅", "عبارت ناقص ❌"], answer: "جمله کامل ✅", explanation: "دارای فاعل (The teacher) و فعل (is) است، پس جمله کامل است." },
+          { mode: "blank", prompt: "تکمیل فاعل (Subject)", before: "", after: "is one of my best teachers.", options: ["Mr. Alavi", "quickly", "visited"], answer: "Mr. Alavi", explanation: "در جایگاه فاعل باید اسم یا ضمیر (Mr. Alavi) قرار گیرد." },
+          { mode: "blank", prompt: "تکمیل فاعل (Subject)", before: "A", after: "runs faster than a mouse.", options: ["cat", "running", "fast"], answer: "cat", explanation: "بعد از A به یک اسم مفرد (cat) برای تکمیل فاعل نیاز داریم." },
+          { mode: "blank", prompt: "تکمیل فاعل (Subject)", before: "Every night,", after: "exercise for 30 minutes.", options: ["I", "my", "nicely"], answer: "I", explanation: "ضمیر فاعلی I می‌تواند فاعل فعل exercise باشد." },
+          { mode: "blank", prompt: "تکمیل فاعل (Subject)", before: "Many", after: "live in this forest.", options: ["animals", "living", "green"], answer: "animals", explanation: "بعد از Many به اسم جمع (animals) به عنوان فاعل نیاز داریم." },
+          { mode: "blank", prompt: "تکمیل فعل (Verb)", before: "The child", after: "loudly.", options: ["cried", "happy", "apple"], answer: "cried", explanation: "جمله به یک فعل (cried) نیاز دارد تا نشان دهد کودک چه کاری کرد." },
+          { mode: "blank", prompt: "تکمیل فعل (Verb)", before: "Shayan", after: "always kind to his sister.", options: ["is", "boy", "kindly"], answer: "is", explanation: "برای بیان حالت و صفت (kind)، از فعل ربطی is استفاده می‌کنیم." },
+          { mode: "blank", prompt: "تکمیل فعل (Verb)", before: "The museum", after: "at 8 a.m.", options: ["opens", "big", "morning"], answer: "opens", explanation: "فعل opens (باز می‌شود) جمله را کامل می‌کند." },
+          { mode: "blank", prompt: "تکمیل فعل (Verb)", before: "We", after: "for hours yesterday.", options: ["walked", "park", "tired"], answer: "walked", explanation: "به دلیل وجود yesterday، به فعل گذشته (walked) نیاز داریم." },
+          { mode: "blank", prompt: "تکمیل مفعول (Object)", before: "Meysam interviewed", after: "for his project.", options: ["Mr. Saberian", "spoke", "happily"], answer: "Mr. Saberian", explanation: "در جایگاه مفعول (چه کسی را مصاحبه کرد؟) باید اسم (Mr. Saberian) بیاید." },
+          { mode: "blank", prompt: "تکمیل مفعول (Object)", before: "More than one billion people speak", after: ".", options: ["Chinese", "very", "quickly"], answer: "Chinese", explanation: "مفعول فعل speak یک اسم (زبان Chinese) است." }
+        ]
+      }
+    };
+
+    const roleMeta = {
+      Subject: { label: "فاعل (Subject)", chipClass: "bg-blue-500 text-white hover:bg-blue-400", softClass: "bg-blue-100 text-blue-900 border-blue-600" },
+      Verb:    { label: "فعل (Verb)",      chipClass: "bg-emerald-500 text-white hover:bg-emerald-400", softClass: "bg-emerald-100 text-emerald-900 border-emerald-600" },
+      Object:  { label: "مفعول (Object)",  chipClass: "bg-orange-500 text-white hover:bg-orange-400", softClass: "bg-orange-100 text-orange-900 border-orange-600" }
+    };
+
+    /* =========================================================================
+       4. FULL-SCREEN ROPE PHYSICS & SCREEN FEEDBACK ENGINE
+       ========================================================================= */
+    let activeRopeAnimId = null;
+
+    function clearRopeAndScreenState() {
+      if (activeRopeAnimId) {
+        cancelAnimationFrame(activeRopeAnimId);
+        activeRopeAnimId = null;
+      }
+      document.getElementById('rope-overlay').innerHTML = '';
+      document.body.classList.remove('state-correct', 'state-wrong');
+      document.getElementById('screen-flash-overlay').classList.remove('flash-correct', 'flash-wrong');
+      document.getElementById('app-shell').classList.remove('shake-now');
+      closeFeedbackModal();
+    }
+
+    function closeFeedbackModal() {
+      const modal = document.getElementById('result-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('bg-emerald-500/30', 'bg-rose-500/35');
+      }
+    }
+
+    function openFeedbackModal(isCorrect, titleHtml, explanationText, isLastQuestion) {
+      const modal = document.getElementById('result-modal');
+      const badge = document.getElementById('modal-badge');
+      const title = document.getElementById('modal-title');
+      const exp = document.getElementById('modal-explanation');
+      const retryBtn = document.getElementById('modal-retry-btn');
+      const nextBtn = document.getElementById('modal-next-btn');
+      const nextLabel = document.getElementById('modal-next-label');
+
+      modal.classList.remove('hidden', 'bg-emerald-500/30', 'bg-rose-500/35');
+      modal.classList.add(isCorrect ? 'bg-emerald-500/30' : 'bg-rose-500/35');
+
+      if (isCorrect) {
+        badge.className = "inline-block px-4 py-1.5 rounded-full border-2 border-slate-800 text-sm font-black mb-3 bg-emerald-400 text-slate-900";
+        badge.textContent = "✅ پاسخ درست!";
+        title.className = "text-xl sm:text-2xl font-black mb-3 text-emerald-700";
+        retryBtn.classList.add('hidden');
+        nextBtn.className = "cartoon-btn bg-emerald-500 hover:bg-emerald-400 text-white py-3 px-7 text-base flex items-center gap-2";
+      } else {
+        badge.className = "inline-block px-4 py-1.5 rounded-full border-2 border-slate-800 text-sm font-black mb-3 bg-rose-400 text-white";
+        badge.textContent = "❌ اشتباه بود!";
+        title.className = "text-lg sm:text-xl font-black mb-3 text-rose-700";
+        retryBtn.classList.remove('hidden');
+        nextBtn.className = "cartoon-btn bg-slate-200 hover:bg-slate-300 text-slate-800 py-3 px-5 text-sm flex items-center gap-2";
+      }
+
+      title.innerHTML = titleHtml;
+      exp.textContent = explanationText;
+      nextLabel.textContent = isLastQuestion ? 'مشاهده نتیجه بخش 🏆' : 'سوال بعدی';
+    }
+
+    function spawnConfetti() {
+      const colors = ['#facc15', '#4ade80', '#38bdf8', '#fb923c', '#f472b6', '#ffffff'];
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.width = (8 + Math.random() * 8) + 'px';
+        el.style.height = (8 + Math.random() * 8) + 'px';
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+        el.style.animationDuration = (1.1 + Math.random() * 1.1) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2300);
+      }
+    }
+
+    function animateRopeThrow(catPrefix, targetElements, isCorrect, onComplete) {
+      clearRopeAndScreenState();
+      const overlay = document.getElementById('rope-overlay');
+      const pawEl = document.getElementById(`${catPrefix}-paw-anchor`);
+      if (!pawEl || !targetElements.length) {
+        if (onComplete) onComplete();
+        return;
+      }
+
+      const pawRect = pawEl.getBoundingClientRect();
+      const startX = pawRect.left + pawRect.width / 2;
+      const startY = pawRect.top + pawRect.height / 2;
+
+      const targets = targetElements.map(el => {
+        const r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      });
+
+      const ropes = targets.map(t => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        const outline = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        outline.setAttribute('fill', 'none'); outline.setAttribute('stroke', '#1e293b');
+        outline.setAttribute('stroke-width', '10'); outline.setAttribute('stroke-linecap', 'round');
+
+        const core = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        core.setAttribute('fill', 'none'); core.setAttribute('stroke', '#f59e0b');
+        core.setAttribute('stroke-width', '5.5'); core.setAttribute('stroke-linecap', 'round');
+        core.setAttribute('stroke-dasharray', '10 4');
+
+        const lasso = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+        lasso.setAttribute('rx', '16'); lasso.setAttribute('ry', '10');
+        lasso.setAttribute('fill', 'none'); lasso.setAttribute('stroke', '#f59e0b'); lasso.setAttribute('stroke-width', '5');
+
+        g.appendChild(outline); g.appendChild(core); g.appendChild(lasso);
+        overlay.appendChild(g);
+        return { target: t, outline, core, lasso };
+      });
+
+      playSound('whoosh');
+      setCatState(catPrefix, 'throwing', 'پرتاب طناب! 🪢');
+
+      const throwDuration = 320;
+      const startTime = performance.now();
+
+      function stepThrow(now) {
+        const progress = Math.min((now - startTime) / throwDuration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+
+        ropes.forEach(r => {
+          const curX = startX + (r.target.x - startX) * ease;
+          const curY = startY + (r.target.y - startY) * ease;
+          const midX = (startX + curX) / 2;
+          const midY = (startY + curY) / 2 - Math.sin(progress * Math.PI) * 70;
+          const d = `M ${startX} ${startY} Q ${midX} ${midY} ${curX} ${curY}`;
+          r.outline.setAttribute('d', d); r.core.setAttribute('d', d);
+          r.lasso.setAttribute('cx', curX); r.lasso.setAttribute('cy', curY);
+        });
+
+        if (progress < 1) {
+          activeRopeAnimId = requestAnimationFrame(stepThrow);
+        } else {
+          if (isCorrect) {
+            const praise = praisePhrases[Math.floor(Math.random() * praisePhrases.length)];
+            document.body.classList.add('state-correct');
+            document.getElementById('screen-flash-overlay').classList.add('flash-correct');
+            ropes.forEach(r => {
+              r.core.setAttribute('stroke', '#4ade80');
+              r.lasso.setAttribute('stroke', '#facc15');
+              r.lasso.setAttribute('rx', '22'); r.lasso.setAttribute('ry', '13');
+            });
+            setCatState(catPrefix, 'happy', `${praise} 🎉`);
+            playSound('kawaii');
+            speakCutePraise(praise);
+            spawnConfetti();
+            if (onComplete) onComplete();
+          } else {
+            document.body.classList.add('state-wrong');
+            document.getElementById('screen-flash-overlay').classList.add('flash-wrong');
+            document.getElementById('app-shell').classList.add('shake-now');
+            setCatState(catPrefix, 'sad', 'اوه! طناب افتاد زمین! 😿');
+            playSound('fail');
+
+            const fallDuration = 640;
+            const fallStart = performance.now();
+            const groundY = window.innerHeight - 24;
+
+            function stepFall(tNow) {
+              const fp = Math.min((tNow - fallStart) / fallDuration, 1);
+              let dropEase = fp < 0.72 ? (fp / 0.72) ** 2 : 1 - Math.sin(((fp - 0.72) / 0.28) * Math.PI) * 0.08;
+
+              ropes.forEach(r => {
+                r.core.setAttribute('stroke', '#ef4444');
+                r.lasso.setAttribute('stroke', '#dc2626');
+                const endX = r.target.x + fp * 18;
+                const endY = r.target.y + (groundY - r.target.y) * dropEase;
+                const sagMidX = (startX + endX) / 2;
+                const sagMidY = Math.min(groundY + 12, ((startY + endY) / 2) + 140 * dropEase);
+                const d = `M ${startX} ${startY} Q ${sagMidX} ${sagMidY} ${endX} ${endY}`;
+                r.outline.setAttribute('d', d); r.core.setAttribute('d', d);
+                r.lasso.setAttribute('cx', endX); r.lasso.setAttribute('cy', endY);
+                r.lasso.setAttribute('rx', '18'); r.lasso.setAttribute('ry', '6');
+              });
+
+              if (fp < 1) activeRopeAnimId = requestAnimationFrame(stepFall);
+              else if (onComplete) onComplete();
+            }
+            activeRopeAnimId = requestAnimationFrame(stepFall);
+          }
+        }
+      }
+      activeRopeAnimId = requestAnimationFrame(stepThrow);
+    }
+
+    /* =========================================================================
+       5. UNIFIED GAME ENGINE STATE
+       ========================================================================= */
+    let activeSection = 'lesson';
+
+    // Persistent progress per game section
+    const sectionState = {
+      g1a: { index: 0, score: 0, completed: false, scoredFlags: new Array(20).fill(false) },
+      g1b: { index: 0, score: 0, completed: false, scoredFlags: new Array(20).fill(false) },
+      g2a: { index: 0, score: 0, completed: false, scoredFlags: new Array(20).fill(false) },
+      g2b: { index: 0, score: 0, completed: false, scoredFlags: new Array(20).fill(false) }
+    };
+
+    // Active question transient state
+    let curPlaced = null;        // string for blank/classify, array for roles
+    let curSelected = null;      // selected chip for click-to-place
+    let curChecked = false;
+    let curShuffledOptions = [];
+
+    function shuffleArray(arr) {
+      const c = [...arr];
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    function toPersian(num) {
+      return String(num).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function updateGlobalScore() {
+      const total = sectionState.g1a.score + sectionState.g1b.score + sectionState.g2a.score + sectionState.g2b.score;
+      document.getElementById('global-score').textContent = total;
+      ['g1a', 'g1b', 'g2a', 'g2b'].forEach(k => {
+        document.getElementById(`check-${k}`).classList.toggle('hidden', !sectionState[k].completed);
+      });
+    }
+
+    function switchSection(sec) {
+      clearRopeAndScreenState();
+      activeSection = sec;
+
+      ['lesson', 'g1a', 'g1b', 'g2a', 'g2b'].forEach(id => {
+        const btn = document.getElementById(`nav-btn-${id}`);
+        if (id === sec) {
+          btn.className = "cartoon-btn py-2 px-2 text-xs flex items-center justify-center gap-1 bg-amber-400 text-slate-900" + (id === 'lesson' ? ' col-span-2 sm:col-span-1' : '');
+        } else {
+          btn.className = "cartoon-btn py-2 px-2 text-xs flex items-center justify-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700" + (id === 'lesson' ? ' col-span-2 sm:col-span-1' : '');
+        }
+      });
+
+      if (sec === 'lesson') {
+        document.getElementById('section-lesson').classList.remove('hidden');
+        document.getElementById('section-game').classList.add('hidden');
+      } else {
+        document.getElementById('section-lesson').classList.add('hidden');
+        document.getElementById('section-game').classList.remove('hidden');
+        if (sectionState[sec].completed) {
+          showSectionSummary();
+        } else {
+          document.getElementById('game-summary-area').classList.add('hidden');
+          document.getElementById('game-play-area').classList.remove('hidden');
+          loadCurrentQuestion();
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchLessonTab(num) {
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`ltab-${i}`);
+        const content = document.getElementById(`lcontent-${i}`);
+        if (i === num) {
+          btn.className = "cartoon-btn py-2.5 px-3 text-xs sm:text-sm bg-sky-500 text-white";
+          content.classList.remove('hidden');
+        } else {
+          btn.className = "cartoon-btn py-2.5 px-3 text-xs sm:text-sm bg-white text-slate-700";
+          content.classList.add('hidden');
+        }
+      }
+    }
+
+    /* =========================================================================
+       6. QUESTION LOADER & RENDERER (BLANK, ROLES, CLASSIFY)
+       ========================================================================= */
+    function loadCurrentQuestion() {
+      clearRopeAndScreenState();
+      const cfg = sectionsConfig[activeSection];
+      const st = sectionState[activeSection];
+      const q = cfg.questions[st.index];
+
+      curChecked = false;
+      curSelected = null;
+
+      if (cfg.type === 'roles') {
+        curPlaced = new Array(q.chunks.length).fill(null);
+      } else {
+        curPlaced = null;
+        curShuffledOptions = q.mode === 'classify' ? [...q.options] : shuffleArray(q.options);
+      }
+
+      document.getElementById('game-title').textContent = cfg.title;
+      document.getElementById('game-subtitle').textContent = cfg.subtitle;
+      document.getElementById('game-progress-text').textContent = `سؤال ${toPersian(st.index + 1)} از ${toPersian(cfg.questions.length)}`;
+      document.getElementById('game-progress-bar').style.width = `${((st.index + 1) / cfg.questions.length) * 100}%`;
+      document.getElementById('game-score-badge').textContent = `امتیاز: ${st.score}`;
+
+      setCatState('stage', 'idle', 'آماده‌ام طناب بندازم! 🤠');
+      const checkBtn = document.getElementById('game-check-btn');
+      checkBtn.classList.remove('hidden');
+      checkBtn.disabled = true;
+
+      renderQuestionUI();
+    }
+
+    function renderQuestionUI() {
+      const cfg = sectionsConfig[activeSection];
+      const st = sectionState[activeSection];
+      const q = cfg.questions[st.index];
+
+      const container = document.getElementById('game-question-container');
+      const pool = document.getElementById('game-options-pool');
+      const promptBadge = document.getElementById('game-prompt-badge');
+
+      promptBadge.classList.add('hidden');
+      container.innerHTML = '';
+      pool.innerHTML = '';
+
+      // --- MODE A: ROLE LABELING (g2a) ---
+      if (cfg.type === 'roles') {
+        container.dir = 'ltr';
+        q.chunks.forEach((chunk, idx) => {
+          const placed = curPlaced[idx];
+          const wrap = document.createElement('div');
+          wrap.className = "flex flex-col items-center gap-2 min-w-[125px] sm:min-w-[145px] mx-1.5";
+
+          const wordBox = document.createElement('div');
+          wordBox.className = "w-full text-center px-3 py-2.5 bg-white border-3 border-slate-800 rounded-2xl font-black text-base sm:text-xl text-slate-800 en-text shadow-[0_3px_0_#1e293b]";
+          wordBox.textContent = chunk.text;
+
+          const dz = document.createElement('div');
+          dz.id = `dropzone-${idx}`;
+          dz.dir = 'rtl';
+          let dzClass = "drop-zone w-full min-h-[46px] px-2.5 py-2 rounded-xl border-3 flex items-center justify-center text-xs sm:text-sm font-black ";
+          if (curChecked) {
+            dzClass += placed === chunk.role ? "bg-emerald-100 border-emerald-600 text-emerald-800" : "bg-rose-100 border-rose-600 text-rose-800";
+          } else if (placed) {
+            dzClass += `${roleMeta[placed].softClass} cursor-pointer shadow-sm`;
+          } else {
+            dzClass += "bg-white border-dashed border-slate-500 text-slate-400 cursor-pointer";
+          }
+          dz.className = dzClass;
+
+          if (curChecked) {
+            dz.innerHTML = placed === chunk.role
+              ? `<span>✅ ${roleMeta[placed].label}</span>`
+              : `<div class="flex flex-col items-center leading-tight"><span class="line-through text-rose-600 text-xs">${roleMeta[placed].label}</span><span class="text-emerald-700 text-xs">✓ ${roleMeta[chunk.role].label}</span></div>`;
+          } else {
+            dz.textContent = placed ? roleMeta[placed].label : "جایگاه نقش";
+            dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+            dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+            dz.addEventListener('drop', e => {
+              e.preventDefault(); dz.classList.remove('drag-over');
+              const role = e.dataTransfer.getData('text/plain');
+              if (role && roleMeta[role]) placeRole(idx, role);
+            });
+            dz.addEventListener('click', () => {
+              if (curSelected) placeRole(idx, curSelected);
+              else if (placed) {
+                curPlaced[idx] = null;
+                playSound('pop');
+                document.getElementById('game-check-btn').disabled = true;
+                renderQuestionUI();
+              }
+            });
+          }
+
+          wrap.appendChild(wordBox);
+          wrap.appendChild(dz);
+          container.appendChild(wrap);
+        });
+
+        const dot = document.createElement('div');
+        dot.className = "text-3xl font-black text-slate-500 self-start mt-2";
+        dot.textContent = ".";
+        container.appendChild(dot);
+
+        pool.dir = 'rtl';
+        ['Subject', 'Verb', 'Object'].forEach(roleKey => {
+          const isUsed = curPlaced.includes(roleKey);
+          const isSel = curSelected === roleKey;
+          const meta = roleMeta[roleKey];
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.textContent = meta.label;
+          chip.className = `draggable-chip px-4 py-2.5 rounded-2xl font-black text-sm sm:text-base ${
+            isUsed ? 'bg-slate-200 text-slate-400 opacity-50 cursor-default' : `${meta.chipClass} ${isSel ? 'selected-chip' : ''} cursor-grab`
+          }`;
+          if (!curChecked && !isUsed) {
+            chip.draggable = true;
+            chip.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', roleKey); chip.classList.add('dragging'); });
+            chip.addEventListener('dragend', () => chip.classList.remove('dragging'));
+            chip.addEventListener('click', () => { curSelected = curSelected === roleKey ? null : roleKey; playSound('pop'); renderQuestionUI(); });
+          } else {
+            chip.disabled = true;
+          }
+          pool.appendChild(chip);
+        });
+        return;
+      }
+
+      // --- MODE B: CLASSIFY SENTENCE VS FRAGMENT (g2b Q1-10) ---
+      if (q.mode === 'classify') {
+        promptBadge.textContent = "آیا این عبارت یک «جمله کامل» است یا «عبارت ناقص»؟";
+        promptBadge.classList.remove('hidden');
+
+        container.dir = 'rtl';
+        container.className = "w-full flex flex-col items-center justify-center gap-4";
+
+        const sentenceCard = document.createElement('div');
+        sentenceCard.className = "en-text bg-white border-3 border-slate-800 rounded-2xl px-6 py-3 text-lg sm:text-2xl font-black text-slate-800 shadow-[0_4px_0_#1e293b]";
+        sentenceCard.textContent = q.text;
+
+        let dzClass = "drop-zone min-w-[200px] h-14 px-5 rounded-2xl border-3 flex items-center justify-center font-black text-base ";
+        if (curChecked) {
+          dzClass += curPlaced === q.answer ? "bg-emerald-100 border-emerald-600 text-emerald-800" : "bg-rose-100 border-rose-600 text-rose-800 line-through";
+        } else if (curPlaced) {
+          dzClass += "bg-amber-200 border-slate-800 text-slate-900 cursor-pointer shadow-[0_3px_0_#1e293b]";
+        } else {
+          dzClass += "bg-white border-dashed border-slate-500 text-slate-400 cursor-pointer";
+        }
+
+        const dz = document.createElement('div');
+        dz.id = "dropzone-0";
+        dz.className = dzClass;
+        dz.textContent = curPlaced || "کارت درست را اینجا بگذارید";
+
+        container.appendChild(sentenceCard);
+        container.appendChild(dz);
+        bindSingleDropzone(dz);
+
+        pool.dir = 'rtl';
+        renderBlankChips(pool, false);
+        return;
+      }
+
+      // --- MODE C: FILL IN THE BLANK (g1a, g1b, g2b Q11-20) ---
+      if (q.prompt) {
+        promptBadge.textContent = `🎯 ${q.prompt}`;
+        promptBadge.classList.remove('hidden');
+      }
+
+      container.dir = 'ltr';
+      container.className = "en-block text-lg sm:text-2xl font-extrabold text-slate-800 leading-loose text-center flex flex-wrap items-center justify-center gap-y-3";
+
+      let dzClass = "drop-zone inline-flex items-center justify-center min-w-[130px] h-12 px-4 mx-2 rounded-2xl border-3 font-black text-base sm:text-xl ";
+      if (curChecked) {
+        dzClass += curPlaced === q.answer ? "bg-emerald-100 border-emerald-600 text-emerald-800" : "bg-rose-100 border-rose-600 text-rose-800 line-through";
+      } else if (curPlaced) {
+        dzClass += "bg-amber-200 border-slate-800 text-slate-900 cursor-pointer shadow-[0_3px_0_#1e293b]";
+      } else {
+        dzClass += "bg-white border-dashed border-slate-500 text-slate-400 cursor-pointer";
+      }
+
+      container.innerHTML = `
+        ${q.before ? `<span>${q.before}</span>` : ''}
+        <span id="dropzone-0" class="${dzClass}">${curPlaced || ' . . . '}</span>
+        ${q.after ? `<span>${q.after}</span>` : ''}
+      `;
+
+      bindSingleDropzone(document.getElementById('dropzone-0'));
+      pool.dir = 'ltr';
+      renderBlankChips(pool, true);
+    }
+
+    function bindSingleDropzone(dz) {
+      if (curChecked || !dz) return;
+      dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+      dz.addEventListener('drop', e => {
+        e.preventDefault(); dz.classList.remove('drag-over');
+        const val = e.dataTransfer.getData('text/plain');
+        if (val) placeSingleWord(val);
+      });
+      dz.addEventListener('click', () => {
+        if (curSelected) placeSingleWord(curSelected);
+        else if (curPlaced) {
+          curPlaced = null;
+          playSound('pop');
+          document.getElementById('game-check-btn').disabled = true;
+          renderQuestionUI();
+        }
+      });
+    }
+
+    function renderBlankChips(pool, isEnglish) {
+      curShuffledOptions.forEach(opt => {
+        const isPlaced = curPlaced === opt;
+        const isSel = curSelected === opt;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.textContent = opt;
+        chip.className = `draggable-chip ${isEnglish ? 'en-text' : ''} px-5 py-2.5 rounded-2xl font-black text-base ${
+          isPlaced
+            ? 'bg-slate-200 text-slate-400 opacity-50 cursor-default'
+            : isSel
+              ? 'bg-amber-400 text-slate-900 selected-chip cursor-pointer'
+              : 'bg-white text-slate-800 hover:bg-sky-50 cursor-grab'
+        }`;
+        if (!curChecked && !isPlaced) {
+          chip.draggable = true;
+          chip.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', opt); chip.classList.add('dragging'); });
+          chip.addEventListener('dragend', () => chip.classList.remove('dragging'));
+          chip.addEventListener('click', () => { curSelected = curSelected === opt ? null : opt; playSound('pop'); renderQuestionUI(); });
+        } else {
+          chip.disabled = true;
+        }
+        pool.appendChild(chip);
+      });
+    }
+
+    function placeSingleWord(val) {
+      curPlaced = val;
+      curSelected = null;
+      playSound('pop');
+      document.getElementById('game-check-btn').disabled = false;
+      renderQuestionUI();
+    }
+
+    function placeRole(slotIdx, roleKey) {
+      const prev = curPlaced.indexOf(roleKey);
+      if (prev !== -1) curPlaced[prev] = null;
+      curPlaced[slotIdx] = roleKey;
+      curSelected = null;
+      playSound('pop');
+      document.getElementById('game-check-btn').disabled = curPlaced.some(x => x === null);
+      renderQuestionUI();
+    }
+
+    /* =========================================================================
+       7. ANSWER CHECKING, RETRY, NEXT & SUMMARY
+       ========================================================================= */
+    function checkCurrentAnswer() {
+      if (curChecked) return;
+      const cfg = sectionsConfig[activeSection];
+      const st = sectionState[activeSection];
+      const q = cfg.questions[st.index];
+
+      let isCorrect = false;
+      if (cfg.type === 'roles') {
+        if (curPlaced.some(x => x === null)) return;
+        isCorrect = q.chunks.every((c, i) => curPlaced[i] === c.role);
+      } else {
+        if (!curPlaced) return;
+        isCorrect = curPlaced === q.answer;
+      }
+
+      curChecked = true;
+      document.getElementById('game-check-btn').classList.add('hidden');
+      renderQuestionUI();
+
+      const targets = cfg.type === 'roles'
+        ? q.chunks.map((_, i) => document.getElementById(`dropzone-${i}`)).filter(Boolean)
+        : [document.getElementById('dropzone-0')].filter(Boolean);
+
+      animateRopeThrow('stage', targets, isCorrect, () => {
+        if (isCorrect && !st.scoredFlags[st.index]) {
+          st.scoredFlags[st.index] = true;
+          st.score++;
+          document.getElementById('game-score-badge').textContent = `امتیاز: ${st.score}`;
+          updateGlobalScore();
+        }
+
+        const isLast = st.index === cfg.questions.length - 1;
+        const catPraise = document.getElementById('stage-cat-speech').textContent;
+
+        setTimeout(() => {
+          if (isCorrect) {
+            openFeedbackModal(true, catPraise, q.explanation, isLast);
+          } else {
+            const ansDisplay = cfg.type === 'roles'
+              ? "پاسخ درست زیر هر بخش مشخص شد."
+              : `پاسخ درست: <span class="${q.mode === 'classify' ? '' : 'en-text'} bg-emerald-50 px-2 py-0.5 rounded-lg border-2 border-slate-800 text-emerald-700 mx-1">${q.answer}</span>`;
+            openFeedbackModal(false, ansDisplay, q.explanation, isLast);
+          }
+        }, isCorrect ? 420 : 250);
+      });
+    }
+
+    function retryCurrentQuestion() {
+      loadCurrentQuestion();
+    }
+
+    function nextCurrentQuestion() {
+      clearRopeAndScreenState();
+      const cfg = sectionsConfig[activeSection];
+      const st = sectionState[activeSection];
+      if (st.index < cfg.questions.length - 1) {
+        st.index++;
+        loadCurrentQuestion();
+      } else {
+        st.completed = true;
+        updateGlobalScore();
+        showSectionSummary();
+      }
+    }
+
+    function showSectionSummary() {
+      clearRopeAndScreenState();
+      const cfg = sectionsConfig[activeSection];
+      const st = sectionState[activeSection];
+      const pct = Math.round((st.score / cfg.questions.length) * 100);
+
+      document.getElementById('game-play-area').classList.add('hidden');
+      document.getElementById('game-summary-area').classList.remove('hidden');
+
+      document.getElementById('summary-title').textContent = `پایان ${cfg.title.replace(/^[^\s]+\s/, '')}`;
+      document.getElementById('summary-score-val').textContent = `${st.score} / ${cfg.questions.length}`;
+      document.getElementById('summary-percent-val').textContent = `${toPersian(pct)}٪`;
+      document.getElementById('summary-stars').textContent = pct >= 85 ? '⭐⭐⭐' : pct >= 55 ? '⭐⭐' : '⭐';
+      document.getElementById('summary-msg').textContent = pct >= 85
+        ? "بی‌نظیر بودی! پیشی طناب‌انداز بهت افتخار می‌کنه!"
+        : "آفرین! می‌تونی با یک بار تمرین دیگه هر ۳ ستاره رو بگیری.";
+
+      const nextBtn = document.getElementById('summary-next-section-btn');
+      nextBtn.textContent = cfg.nextSection === 'lesson' ? 'بازگشت به منوی مراحل ←' : 'رفتن به بخش بعدی ←';
+
+      setCatState('summary', 'happy');
+      spawnConfetti();
+      playSound('kawaii');
+      speakCutePraise("هورا! عالی بود!");
+    }
+
+    function goToNextSection() {
+      switchSection(sectionsConfig[activeSection].nextSection);
+    }
+
+    function resetCurrentSection() {
+      const st = sectionState[activeSection];
+      st.index = 0;
+      st.score = 0;
+      st.completed = false;
+      st.scoredFlags.fill(false);
+      updateGlobalScore();
+      document.getElementById('game-summary-area').classList.add('hidden');
+      document.getElementById('game-play-area').classList.remove('hidden');
+      loadCurrentQuestion();
+    }
+
+    /* =========================================================================
+       8. BOOTSTRAP
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('lesson-cat-slot').innerHTML = createCatSVG('lesson', 'idle');
+      document.getElementById('stage-cat-slot').innerHTML = createCatSVG('stage', 'idle');
+      document.getElementById('summary-cat-slot').innerHTML = createCatSVG('summary', 'happy');
+
+      switchLessonTab(1);
+      switchSection('lesson');
+      updateGlobalScore();
+    });
+  </script>
+</body>
+</html>
